@@ -58,7 +58,7 @@ def find_cobol2rust(explicit=None):
     raise RewindError(
         "cobol2rust not found: pass --cobol2rust PATH, set "
         "COBREWIND_COBOL2RUST, or put cobol2rust.py on PATH "
-        "(https://github.com/iladin/cobol2rust)")
+        "(https://github.com/cobolverse/cobol2rust)")
 
 
 def _script_argv(path):

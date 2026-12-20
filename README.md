@@ -26,14 +26,14 @@ WS-ACCOUNT: 16 bytes at offset 0 of WS-ACCOUNT
     000c+4   WS-BAL               00 53 99 9c
 ```
 
-In VS Code, with the [cobls](https://github.com/iladin/cobls) extension,
+In VS Code, with the [cobls](https://github.com/cobolverse/cobls) extension,
 the debug toolbar's reverse buttons work on COBOL, *Break on Value Change*
 plus *Reverse Continue* lands on the statement that last changed a field,
 and every 01 record shows its bytes.
 
 ## How it works
 
-1. [cobol2rust](https://github.com/iladin/cobol2rust) `--trace` compiles the
+1. [cobol2rust](https://github.com/cobolverse/cobol2rust) `--trace` compiles the
    program to Rust with a recorder in it. With `COBREWIND_TRACE=<file>` set,
    the program writes one JSON line per statement it runs: the statement,
    the PERFORM depth, every field the statement changed (new value as text)
@@ -66,17 +66,17 @@ Design choices:
 ## Install
 
 Needs Python 3.9+ (standard library only),
-[cobol2rust](https://github.com/iladin/cobol2rust) with `--trace`, and
+[cobol2rust](https://github.com/cobolverse/cobol2rust) with `--trace`, and
 `rustc`.
 
 ```sh
-git clone https://github.com/iladin/cobol2rust
-git clone https://github.com/iladin/cobrewind
+git clone https://github.com/cobolverse/cobol2rust
+git clone https://github.com/cobolverse/cobrewind
 export COBREWIND_COBOL2RUST=$PWD/cobol2rust/cobol2rust.py   # or cobol2rust.py on PATH, or a ../cobol2rust beside cobrewind
 ln -s $PWD/cobrewind/cobrewind.py ~/.local/bin/cobrewind
 ```
 
-cobol2rust reads COBOL with [cobfront](https://github.com/iladin/cobfront)
+cobol2rust reads COBOL with [cobfront](https://github.com/cobolverse/cobfront)
 when it is installed (`cobol2rust/tools/get-cobfront.sh`), and with its
 built-in parser otherwise.
 
