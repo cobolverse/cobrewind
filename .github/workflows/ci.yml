@@ -11,14 +11,18 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          # Ubuntu 26.04 (ubuntu-latest) has no Python 3.9, so the 3.9+ promise
+          # in the README is tested on ubuntu-24.04, with its GnuCOBOL 3.1
           - python: "3.9"
             parser: legacy
+            os: ubuntu-24.04
           - python: "3.13"
             parser: cobfront
+            os: ubuntu-latest
     uses: cobolverse/.github/.github/workflows/cobol-ci.yml@main
     with:
       name: tests (python ${{ matrix.python }}, ${{ matrix.parser }} parser)
-      runs-on: ubuntu-latest
+      runs-on: ${{ matrix.os }}
       gnucobol: true  # the byte-layout oracle
       python: ${{ matrix.python }}
       rust: stable
