@@ -30,8 +30,8 @@ jobs:
       - name: Fetch cobol2rust (with --trace)
         run: |
           # the --trace PR branch until it is merged, then main
-          git clone --depth 1 --branch feat/trace-cobrewind https://github.com/iladin/cobol2rust ../cobol2rust \
-            || git clone --depth 1 https://github.com/iladin/cobol2rust ../cobol2rust
+          git clone --depth 1 --branch feat/trace-cobrewind https://github.com/cobolverse/cobol2rust ../cobol2rust \
+            || git clone --depth 1 https://github.com/cobolverse/cobol2rust ../cobol2rust
           python ../cobol2rust/cobol2rust.py --help | grep -q -- --trace
           echo "COBREWIND_COBOL2RUST=$(realpath ../cobol2rust/cobol2rust.py)" >> "$GITHUB_ENV"
       - name: Build cobfront for cobol2rust
