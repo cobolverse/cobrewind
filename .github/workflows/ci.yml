@@ -18,7 +18,7 @@ jobs:
     uses: cobolverse/.github/.github/workflows/cobol-ci.yml@main
     with:
       name: tests (python ${{ matrix.python }}, ${{ matrix.parser }} parser)
-      runs-on: ubuntu-24.04
+      runs-on: ubuntu-latest
       gnucobol: true  # the byte-layout oracle
       python: ${{ matrix.python }}
       rust: stable
