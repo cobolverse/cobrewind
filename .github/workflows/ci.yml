@@ -15,7 +15,7 @@ jobs:
             parser: legacy
           - python: "3.13"
             parser: cobfront
-    uses: cobolverse/.github/.github/workflows/cobol-ci.yml@shared-ci
+    uses: cobolverse/.github/.github/workflows/cobol-ci.yml@main
     with:
       name: tests (python ${{ matrix.python }}, ${{ matrix.parser }} parser)
       runs-on: ubuntu-24.04
