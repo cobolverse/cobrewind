@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cobrewind: a time-travel debugger for COBOL</title>
+<meta name="description" content="Run a COBOL program once, then move through the recording in both directions, and ask which statement last changed a field.">
+<meta property="og:title" content="cobrewind: a time-travel debugger for COBOL">
+<meta property="og:description" content="The total is 25.00 short. Press rewind.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%231616c4'/><path d='M16 7v18L4 16zM28 7v18L16 16z' fill='white'/></svg>">
+<link rel="stylesheet" href="kit.css">
+<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<a class="skip" href="#deck">Skip to the recording</a>
+<header class="wrap top">
+  <a class="name" href="./">cobrewind</a>
+  <a class="opt" href="#how">How it works</a>
+  <a class="opt" href="#use">Use it</a>
+  <a href="https://github.com/cobolverse/cobrewind">GitHub</a>
+</header>
+<main>
+<div class="wrap hero">
+  <h1>The total is 25.00 short. Press rewind.</h1>
+  <p class="lead">cobrewind runs a COBOL program once and records it. Then you can step backwards, or ask which statement last changed a field.</p>
+</div>
+<div class="wrap deck" id="deck">
+  <div class="tv" id="tv">
+    <p class="osd"><b id="mode">STOP</b> <span id="count"></span></p>
+    <pre id="src" tabindex="0" aria-label="ledger.cbl, with the statement about to run"></pre>
+    <pre id="out" aria-label="What the program has displayed"></pre>
+  </div>
+  <div class="side">
+    <h2 class="small">Fields</h2>
+    <p class="dim tip">Choose one to rewind to its last change.</p>
+    <div id="fields"></div>
+    <p id="why" role="status"></p>
+  </div>
+  <div class="transport">
+    <div class="keys">
+      <button id="start" aria-label="To the start"><svg viewBox="0 0 24 24"><path d="M4 4h3v16H4zM20 4v16L8 12z"/></svg></button>
+      <button id="rew" aria-label="Play backwards"><svg viewBox="0 0 24 24"><path d="M12 4v16L2 12zM22 4v16l-10-8z"/></svg></button>
+      <button id="back" aria-label="One statement back"><svg viewBox="0 0 24 24"><path d="M17 4v16L6 12z"/></svg></button>
+      <button id="next" aria-label="One statement forward"><svg viewBox="0 0 24 24"><path d="M7 4v16l11-8z"/></svg></button>
+      <button id="play" aria-label="Play forwards"><svg viewBox="0 0 24 24"><path d="M2 4v16l10-8zM12 4v16l10-8z"/></svg></button>
+      <button id="stop" aria-label="Stop"><svg viewBox="0 0 24 24"><path d="M5 5h14v14H5z"/></svg></button>
+    </div>
+    <div class="tape"><div id="ticks" aria-hidden="true"></div><input type="range" id="scrub" min="0" value="0" aria-label="Position in the recording"></div>
+  </div>
+</div>
+<section>
+  <div class="wrap">
+    <h2>The same question in a terminal</h2>
+    <div class="pane"><pre id="who" tabindex="0"></pre></div>
+  </div>
+</section>
+<section class="band" id="bytes">
+  <div class="wrap">
+    <h2>The bytes are in the recording too</h2>
+    <p>This is <code>WS-ACCOUNT</code> as GnuCOBOL stores it, at the position the tape is at now. The last four bytes are <code>COMP-3</code>: two digits to a byte, then the sign.</p>
+    <div id="hex"></div>
+  </div>
+</section>
+<section id="how">
+  <div class="wrap cols">
+    <div><h2>Nothing runs twice</h2>
+      <p><a href="https://cobolverse.github.io/cobol2rust/">cobol2rust</a> compiles the program with a recorder in it. Each statement that runs writes one line: where it is, what it changed and what it displayed.</p>
+      <p>From then on cobrewind only reads the recording, so going back costs the same as going forward. Dates and input stay what they were in that run.</p></div>
+    <div><h2>In VS Code</h2>
+      <p>With the <a href="https://cobolverse.github.io/cobls/">cobls</a> extension, the reverse buttons on the debug toolbar work on COBOL. Set a break on a field's value, choose reverse continue, and it stops on the statement that changed it.</p></div>
+  </div>
+</section>
+<section id="use" class="band">
+  <div class="wrap cols">
+    <div><h2>Use it</h2>
+      <p>You need Python 3.9 or newer and rustc. Programs must compile with cobol2rust. The <a href="https://github.com/cobolverse/cobrewind#readme">README</a> lists the commands and the limits.</p></div>
+    <div class="pane"><pre>git clone https://github.com/cobolverse/cobol2rust
+git clone https://github.com/cobolverse/cobrewind
+cd cobrewind
+python3 cobrewind.py record examples/ledger.cbl
+python3 cobrewind.py who examples/ledger.cbl WS-TOTAL
+python3 cobrewind.py repl examples/ledger.cbl</pre></div>
+  </div>
+</section>
+</main>
+<footer class="end"><div class="wrap">
+  <p>Part of <a href="https://cobolverse.github.io/">cobolverse</a>. The recording on this page was made by cobrewind when the page was built. <span class="dim">Built from <a data-commit></a>.</span></p>
+</div></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
