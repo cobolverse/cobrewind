@@ -1,0 +1,57 @@
+@font-face { font-family: VT323; src: url(fonts/vt323-400.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Archivo; src: url(fonts/archivo-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: Archivo; src: url(fonts/archivo-700.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+:root {
+  color-scheme: dark;
+  --bg: #19181b; --fg: #f1efe9; --dim: #a9a5a0; --tint: #323036; --card: #232226; --line: #434047; --accent: #ffcf3f; --on-accent: #19181b;
+  --code-bg: #0f0f11; --code-fg: #f1efe9; --kw: #fff; --str: #ffd98a; --num: #ff9c86; --com: #9b96a3; --mark: #ffcf3f33;
+  --blue: #1616c4; --display: Archivo, system-ui, sans-serif; --body: Archivo, system-ui, sans-serif;
+}
+.hero { padding-block: 1.5rem 0; }
+.hero h1 { font-size: clamp(2.4rem, 6vw, 4.9rem); letter-spacing: -.035em; line-height: 1; max-width: 15ch; }
+.small { font-size: 1.25rem; }
+.band { background: #232226; border-block: 1px solid var(--line); }
+
+/* The deck: a television, the fields, and the transport under both. */
+.deck { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 1.5rem 2rem; padding-block: 2.5rem 1rem; }
+.tv { position: relative; background: var(--blue); border: 14px solid #0b0b0c; border-radius: 26px; box-shadow: 0 0 0 1px var(--line), inset 0 0 90px #00004088; overflow: hidden; padding: 1rem 1.2rem; display: flex; flex-direction: column; min-width: 0; }
+.tv::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(#0000 0 2px, #0000002e 2px 4px); }
+.tv.reverse::before { content: ""; position: absolute; inset-inline: 0; height: 46px; z-index: 2; pointer-events: none; background: repeating-linear-gradient(#fff9 0 1px, #fff0 1px 4px, #fff5 4px 6px, #fff0 6px 9px); animation: tracking .9s linear infinite; }
+@keyframes tracking { from { top: 100%; } to { top: -46px; } }
+.osd { display: flex; justify-content: space-between; font: 2rem/1 VT323, monospace; margin: 0 0 .6rem; max-width: none; text-shadow: 2px 2px #0008; }
+.osd b { font-weight: 400; }
+.tv pre { margin: 0; font-size: .82rem; line-height: 1.5; overflow: auto; }
+#src { height: 25.5rem; position: relative; }
+.tv { --kw: #fff; --str: #ffe08a; --num: #ffb9a8; --com: #b3b3ff; --code-fg: #dfe0ff; color: var(--code-fg); }
+#src .ln { width: max-content; min-width: 100%; }
+#src .now { background: #fff; color: #1616c4; }
+#src .now * { color: inherit; }
+#out { border-top: 2px solid #ffffff55; margin-top: .6rem; padding-top: .6rem; min-height: 4.2rem; }
+.side { min-width: 0; }
+.tip { margin: .2rem 0 .7rem; font-size: .95rem; }
+#fields button { display: flex; justify-content: space-between; gap: 1rem; width: 100%; font: .9rem var(--mono); color: inherit; background: none; border: 0; border-bottom: 1px solid var(--line); padding: .5rem .4rem; cursor: pointer; text-align: left; }
+#fields button:hover { background: var(--card); }
+#fields button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+#fields .new { color: var(--accent); font-weight: 700; }
+#fields [aria-pressed="true"] .new { color: inherit; }
+#why { min-height: 4.8em; margin-top: 1rem; }
+.transport { grid-column: 1 / -1; display: flex; gap: 1.5rem; align-items: center; }
+.keys { display: flex; }
+.keys button { width: 3.4rem; height: 3rem; background: linear-gradient(#3b393f, #29272c); border: 1px solid #0b0b0c; border-top-color: #5a5760; color: var(--fg); cursor: pointer; display: grid; place-items: center; }
+.keys button:first-child { border-radius: 6px 0 0 6px; } .keys button:last-child { border-radius: 0 6px 6px 0; }
+.keys button:active, .keys button.on { background: #1e1d20; color: var(--accent); }
+.keys svg { width: 1.25rem; fill: currentColor; }
+.tape { flex: 1; min-width: 0; position: relative; padding-top: 16px; }
+#ticks { position: absolute; top: 0; inset-inline: 8px; height: 14px; }
+#ticks i { position: absolute; width: 4px; margin-left: -2px; height: 14px; background: var(--accent); }
+
+#hex { display: flex; flex-wrap: wrap; gap: 1rem 1.4rem; margin-top: 1.5rem; }
+#hex .f { border-top: 3px solid var(--accent); padding-top: .5rem; }
+#hex .f div { font: 700 clamp(1.3rem, 2.8vw, 2rem) var(--mono); white-space: pre; }
+#hex .f small { font: .9rem var(--mono); color: var(--dim); }
+@media (max-width: 860px) {
+  .deck { grid-template-columns: minmax(0, 1fr); }
+  .transport { grid-row: 2; flex-direction: column; align-items: stretch; gap: .8rem; }
+  .keys button { flex: 1; width: auto; }
+  #src { height: 19rem; } .tv { border-width: 9px; }
+}
