@@ -7,41 +7,43 @@ on:
 
 jobs:
   test:
-    name: tests (python ${{ matrix.python }}, ${{ matrix.parser }} parser)
-    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
         include:
+          # Ubuntu 26.04 (ubuntu-latest) has no Python 3.9, so the 3.9+ promise
+          # in the README is tested on ubuntu-24.04, with its GnuCOBOL 3.1
           - python: "3.9"
             parser: legacy
+            os: ubuntu-24.04
           - python: "3.13"
             parser: cobfront
-    env:
-      COBOL2RUST_PARSER: ${{ matrix.parser }}
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: ${{ matrix.python }}
-      - uses: dtolnay/rust-toolchain@stable
-      - name: Install GnuCOBOL (the byte-layout oracle)
-        run: sudo apt-get update && sudo apt-get install -y gnucobol3
-      - name: Fetch cobol2rust (with --trace)
-        run: |
-          # the --trace PR branch until it is merged, then main
-          git clone --depth 1 --branch feat/trace-cobrewind https://github.com/cobolverse/cobol2rust ../cobol2rust \
-            || git clone --depth 1 https://github.com/cobolverse/cobol2rust ../cobol2rust
-          python ../cobol2rust/cobol2rust.py --help | grep -q -- --trace
-          echo "COBREWIND_COBOL2RUST=$(realpath ../cobol2rust/cobol2rust.py)" >> "$GITHUB_ENV"
-      - name: Build cobfront for cobol2rust
-        if: matrix.parser == 'cobfront'
-        run: ../cobol2rust/tools/get-cobfront.sh
-      - name: Tests
-        run: python -m unittest discover -s tests -v
-      - name: The demo
-        run: |
-          python cobrewind.py record examples/ledger.cbl
-          python cobrewind.py who examples/ledger.cbl WS-TOTAL
-          python cobrewind.py bytes examples/ledger.cbl WS-ACCOUNT
-          printf 'b 41\nc\nbt\nwatch WS-TOTAL\nrc\nwho WS-TOTAL\nq\n' | python cobrewind.py repl examples/ledger.cbl
+            os: ubuntu-latest
+    uses: cobolverse/.github/.github/workflows/cobol-ci.yml@main
+    with:
+      name: tests (python ${{ matrix.python }}, ${{ matrix.parser }} parser)
+      runs-on: ${{ matrix.os }}
+      gnucobol: true  # the byte-layout oracle
+      python: ${{ matrix.python }}
+      rust: stable
+      # cobol2rust with --trace: the PR branch until it is merged, then main
+      tools: cobol2rust@feat/trace-cobrewind
+      env: |
+        COBOL2RUST_PARSER=${{ matrix.parser }}
+      run: |
+        python ../cobol2rust/cobol2rust.py --help | grep -q -- --trace
+        export COBREWIND_COBOL2RUST="$(realpath ../cobol2rust/cobol2rust.py)"
+        if [ "$COBOL2RUST_PARSER" = cobfront ]; then
+          echo "::group::Build cobfront for cobol2rust"
+          ../cobol2rust/tools/get-cobfront.sh
+          echo "::endgroup::"
+        fi
+        echo "::group::Tests"
+        python -m unittest discover -s tests -v
+        echo "::endgroup::"
+        echo "::group::The demo"
+        python cobrewind.py record examples/ledger.cbl
+        python cobrewind.py who examples/ledger.cbl WS-TOTAL
+        python cobrewind.py bytes examples/ledger.cbl WS-ACCOUNT
+        printf 'b 41\nc\nbt\nwatch WS-TOTAL\nrc\nwho WS-TOTAL\nq\n' | python cobrewind.py repl examples/ledger.cbl
+        echo "::endgroup::"
